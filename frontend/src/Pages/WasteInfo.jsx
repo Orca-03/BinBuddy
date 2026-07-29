@@ -7,6 +7,19 @@ export default function WasteInfo({ scanState, setScanState, photo }) {
 
   const navigate = useNavigate();
   const [prediction, setPrediction] = useState(null);
+  const [photoUrl, setPhotoUrl] = useState(null);
+
+  useEffect(() => {
+    if (!photo) {
+      setPhotoUrl(null);
+      return;
+    }
+
+    const url = URL.createObjectURL(photo);
+    setPhotoUrl(url);
+
+    return () => URL.revokeObjectURL(url);
+  }, [photo]);
 
   useEffect(() => {
     if (scanState !== "evaluated" || !photo) return;
@@ -38,9 +51,9 @@ export default function WasteInfo({ scanState, setScanState, photo }) {
 
       {(scanState === "preview" || scanState === "evaluated") && 
           <div className="photoFrame">
-            {photo && (
+            {photo && photoUrl && (
               <img
-                src={URL.createObjectURL(photo)}
+                src={photoUrl}
                 alt="captured"
               />
             )}
@@ -58,13 +71,13 @@ export default function WasteInfo({ scanState, setScanState, photo }) {
         <button 
           onClick={() => {
             navigate("/");
-            setScanState("idle");
-          }}>
+            setScanState("idle"); 
+          }} id="retake-button">
           Retake</button>
 
         {scanState === "preview" && 
           <button onClick={() => 
-            setScanState("evaluated")}>
+            setScanState("evaluated")} id="confirm-button">
           Confirm</button> 
         }
       </div>

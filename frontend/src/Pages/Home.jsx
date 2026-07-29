@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 import Camera from "../Components/Home_Components/Camera";
-import { pickImage, uploadImage } from "../Components/Home_Components/FileUpload";
+import { pickImage } from "../Components/Home_Components/FileUpload";
 import CameraToolBar from "../Components/Home_Components/CameraToolBar";
 import "./Home.minimal.css";
 
