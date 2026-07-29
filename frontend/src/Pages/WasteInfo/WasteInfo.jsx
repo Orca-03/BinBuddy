@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import WasteReportCard from "../Components/WasteReportCard";
+import WasteReportCard from "../../Components/WasteReportCard/WasteReportCard";
 import "./WasteInfo.css"
 
 export default function WasteInfo({ scanState, setScanState, photo }) {

@@ -1,14 +1,14 @@
 import { Routes, Route } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getCookie, setCookie } from "./Components/Cookies";
-import Navbar from "./Components/Navbar";
-import Home from "./Pages/Home";
-import LearnMore from "./Pages/Learn_More_Pages/LearnMore";
-import AppInfo from "./Pages/Learn_More_Pages/AppInfo";
-import FAQ from "./Pages/Learn_More_Pages/FAQ";
-import About from "./Pages/Learn_More_Pages/About";
-import PrivacyPolicy from "./Pages/Learn_More_Pages/PrivacyPolicy";
-import WasteInfo from "./Pages/WasteInfo";
+import Navbar from "./Components/Navbar/Navbar";
+import Home from "./Pages/Home/Home";
+import LearnMore from "./Pages/LearnMore/LearnMore/LearnMore";
+import AppInfo from "./Pages/LearnMore/AppInfo/AppInfo";
+import FAQ from "./Pages/LearnMore/FAQ";
+import About from "./Pages/LearnMore/About";
+import PrivacyPolicy from "./Pages/LearnMore/PrivacyPolicy";
+import WasteInfo from "./Pages/WasteInfo/WasteInfo";
 
 
 

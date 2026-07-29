@@ -1,9 +1,9 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import BinBuddyMascot from "../../assets/BinBuddyMascot.png";
-import DemoPic1 from "../../assets/DemoPic1.png";
-import DemoPic2 from "../../assets/DemoPic2.png";
-import DemoPic3 from "../../assets/DemoPic3.png";
+import BinBuddyMascot from "../../../assets/BinBuddyMascot.png";
+import DemoPic1 from "../../../assets/DemoPic1.png";
+import DemoPic2 from "../../../assets/DemoPic2.png";
+import DemoPic3 from "../../../assets/DemoPic3.png";
 import "./AppInfo.css"
 
 // TODO: The pictures need to load faster
