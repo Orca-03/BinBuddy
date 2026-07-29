@@ -11,7 +11,6 @@ import PrivacyPolicy from "./Pages/LearnMore/PrivacyPolicy";
 import WasteInfo from "./Pages/WasteInfo/WasteInfo";
 
 
-
 export default function App() {
   const [scanState, setScanState] = useState("idle");
   const [photo, setPhoto] = useState(null);
@@ -30,7 +29,7 @@ export default function App() {
   }
 
   return (
-    <>
+    <div className="app">
       <Navbar />
       <Routes>
         <Route path="/" element={<Home setScanState={setScanState} setPhoto={setPhoto} />} />
@@ -41,7 +40,7 @@ export default function App() {
         <Route path="/About" element={<About />} />
         <Route path="/Waste_Info" element={<WasteInfo scanState={scanState} setScanState={setScanState} photo={photo} />} />
       </Routes>
-    </>
+    </div>
   );
 }
 

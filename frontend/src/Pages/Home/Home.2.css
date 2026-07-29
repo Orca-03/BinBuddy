@@ -1,0 +1,39 @@
+.home h1,
+.home p {
+  display: none;
+}
+
+.home {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height:92dvh
+}
+
+.camera-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 0;
+  border: 6px solid;
+  overflow: hidden;
+  
+  border-color: var(--land-green);
+  background-color: var(--land-green);
+}
+
+.camera-feed {
+  width: min(100%, 100vw);
+  height: min(100%, 75vh);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: var(--text);
+}
+
+

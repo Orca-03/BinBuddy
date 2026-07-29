@@ -4,7 +4,7 @@ import { useState } from "react";
 import Camera from "../../Components/Home_Components/Camera";
 import { pickImage, uploadImage } from "../../Components/Home_Components/FileUpload";
 import CameraToolBar from "../../Components/Home_Components/CameraToolBar";
-import "./Home.minimal.css";
+import "./Home.2.css";
 
 export default function Home({ setScanState, setPhoto }) {
   const navigate = useNavigate();

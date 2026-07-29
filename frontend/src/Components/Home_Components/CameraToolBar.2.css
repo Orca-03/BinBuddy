@@ -1,0 +1,105 @@
+.cameraToolBar {
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  align-items: center;
+  width: 100%;
+  background-color: rgba(60, 60, 60, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  /* border: 6px solid rgba(255, 255, 255, 0.12);*/
+
+padding: clamp(12px, 4vh, 20px) clamp(16px, 4vw, 32px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.toolbar-spacer {
+  display: flex;
+  flex: 2;
+  justify-content: center;
+}
+
+.toolbar-btn {
+
+  justify-content: center;
+  border: clamp(2px, 0.6vw, 4px) solid;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+
+/* Gallery button */
+.toolbar-btn--secondary {
+
+  width: clamp(20px, 12vw, 88px);
+  height: clamp(20px, 12vw, 88px); 
+
+  border-radius: 12px;
+  background: var(--eco-tint);
+  color: var(--eco-green-dark);
+  border-color: var(--border-color);
+  padding: 2%;
+
+  transform: scale(0.65);
+}
+
+.toolbar-btn--secondary:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: var(--land-green);
+  transform: scale(0.7);
+}
+
+/* Camera button */
+.toolbar-btn--primary {
+  width: clamp(20px, 12vw, 96px);
+  height: clamp(20px, 12vw, 96px);
+
+  justify-self: center;
+
+  border-radius: 50%;
+  background: var(--land-green);
+  color: #ffffff;
+  border-color: #000000;
+
+  box-shadow: 0 4px 14px rgba(79, 121, 66, 0.35);
+}
+
+.toolbar-btn--primary:hover:not(:disabled) {
+  background: #ffffff;
+  color: #ffffff;
+  border-color: #000000;
+  border-color: green;
+  transform: translateY(-1px);
+}
+
+.toolbar-btn--primary:disabled {
+  background: var(--border);
+  color: var(--text);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Icons */
+.gallery-icon {
+  width: 85%;
+  height: 85%;
+  min-width: 16px;
+  min-height: 16px;
+}
+
+.camera-icon {
+  width: 40%;
+  height: 40%;
+  min-width: 16px;
+  min-height: 16px;
+  filter: none;
+}
+
+.toolbar-btn--primary:hover:not(:disabled) .camera-icon {
+  filter: invert(1);
+}
+
+.toolbar-btn:focus-visible {
+  outline: 2px solid var(--land-green);
+  outline-offset: 2px;
+}
