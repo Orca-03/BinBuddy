@@ -30,7 +30,10 @@ const WasteInfoComponent = ({ prediction }) => {
         <select
           id="wrong-item-select"
           name="wrongItem"
-          onChange={(e) => setEvaluatedItem(e.target.value)}
+          value={evaluatedItem}
+          onChange={(e) => {
+            if (e.target.value) setEvaluatedItem(e.target.value);
+          }}
         >
           <option value="">Wrong Item?</option>
 
