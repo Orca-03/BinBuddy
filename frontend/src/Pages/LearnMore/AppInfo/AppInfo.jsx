@@ -8,7 +8,7 @@ import "./AppInfo.css"
 
 // TODO: The pictures need to load faster
 
-export default function AppInfo({ setShowIntro }){
+export default function AppInfo({ setShowIntro }) {
   const navigate = useNavigate();
   const isIntro = typeof setShowIntro === "function";
   const [step, setStep] = useState(0);
@@ -16,7 +16,7 @@ export default function AppInfo({ setShowIntro }){
     .split("; ")
     .some(c => c.startsWith("seenIntro="));
 
- const content = [
+  const content = [
     {
       title: "Welcome to Bin Buddy",
       text: "Bin Buddy helps you identify and sort waste quickly.",
@@ -67,14 +67,17 @@ export default function AppInfo({ setShowIntro }){
 
   return (
     <div className="appInfo">
-    <h1>{content[step].title}</h1>
-    <img
-      src={content[step].image}
-      alt={content[step].title}
-    />
-    <p>{content[step].text}</p>
+      <h1>{content[step].title}</h1>
 
-      <div>
+      <div className="contentFrame">
+        <img
+          src={content[step].image}
+          alt={content[step].title}
+        />
+        <p className="contentText">{content[step].text}</p>
+      </div>
+
+      <div className="buttons-row">
         {step > 0 && <button onClick={prev}>Back</button>}
 
         <button onClick={next}>

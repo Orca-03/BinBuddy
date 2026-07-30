@@ -1,11 +1,27 @@
 .appInfo {
-    margin: 2%;
     display: flex;
     flex-direction: column;
+    height: 92dvh;
     align-items: center;
     text-align: center;
+    
     color: white;
+    padding: 2%;
+    margin: 2%;
     gap: 1rem;
+}
+
+.contentFrame {
+display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+
 }
 
 img {
@@ -21,8 +37,16 @@ img {
     margin: 0;
 }
 
-p {
+.contentText {
     font-size: clamp(1rem, 2vw, 1.5rem);
+    color: white;
+    margin-top: 2%;
+    padding: 2%;
+}
+
+.buttons-row{
+    display: flex;
+    flex-shrink: 0;
 }
 
 .appInfo button {

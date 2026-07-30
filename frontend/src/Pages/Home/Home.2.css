@@ -21,9 +21,9 @@
 
   width: 100%;
   min-height: 0;
-  border: 6px solid;
   overflow: hidden;
   
+  border: 6px solid;
   border-color: var(--land-green);
   background-color: var(--land-green);
 }

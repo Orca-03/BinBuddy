@@ -28,7 +28,7 @@ export default function WasteInfo({ scanState, setScanState, photo }) {
       setPrediction(result);
     };
 
-      sendImage();
+    sendImage();
   }, [scanState, photo]);
 
 
@@ -36,15 +36,28 @@ export default function WasteInfo({ scanState, setScanState, photo }) {
     <div className="wasteInfo">
       <h1>Waste Info</h1>
 
-      {(scanState === "preview" || scanState === "evaluated") && 
-          <div className="photoFrame">
-            {photo && (
-              <img
-                src={URL.createObjectURL(photo)}
-                alt="captured"
+      {(scanState === "preview" || scanState === "evaluated") &&
+        <div className="photoFrame">
+          {(scanState === "preview" &&
+            <h3>Use this picture?</h3>
+          )}
+          {photo && (
+            <>
+              <div
+                className="photoBlur"
+                style={{
+                  backgroundImage: `url(${URL.createObjectURL(photo)})`
+                }}
               />
-            )}
-          </div>
+
+                <img
+                  src={URL.createObjectURL(photo)}
+                  alt="captured"
+                  className="photo"
+                />
+            </>
+          )}
+        </div>
       }
 
       {scanState === "rejected" &&
@@ -53,19 +66,19 @@ export default function WasteInfo({ scanState, setScanState, photo }) {
           <p>Please retake the picture and ensure the item is fully visible.</p>
         </div>
       }
-      
+
       <div className="actionRow">
-        <button 
+        <button
           onClick={() => {
             navigate("/");
             setScanState("idle");
           }}>
           Retake</button>
 
-        {scanState === "preview" && 
-          <button onClick={() => 
+        {scanState === "preview" &&
+          <button onClick={() =>
             setScanState("evaluated")}>
-          Confirm</button> 
+            Confirm</button>
         }
       </div>
 

@@ -1,7 +1,7 @@
 .WasteReportCard {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  grid-template-rows: minmax(auto, 150px) auto auto;
+grid-template-rows: clamp(80px, 10dvh, 200px) auto auto;
   grid-template-areas:
     "item-name wrong-item"
     "item-info item-info"
@@ -11,6 +11,10 @@
   text-align: left;
   font-family: var(--sans);
   align-items: stretch;
+
+  flex-shrink: 0;
+  max-height: 40vh;
+  overflow-y: auto;
 }
 
 .WasteReportCard > * {
@@ -22,7 +26,7 @@
   color: black;
 }
 
-.WasteReportCard h2,
+.WasteReportCard h1, h2,
 h3,
 p,
 a {
@@ -74,8 +78,6 @@ select {
   display: flex;
   flex-direction: column;
   grid-area: links;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
   padding-bottom: 20px;
 }
 
