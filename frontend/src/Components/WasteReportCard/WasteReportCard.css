@@ -26,10 +26,11 @@ grid-template-rows: clamp(80px, 10dvh, 200px) auto auto;
   color: black;
 }
 
-.WasteReportCard h1, h2,
-h3,
-p,
-a {
+.WasteReportCard h1,
+.WasteReportCard h2,
+.WasteReportCard h3,
+.WasteReportCard p,
+.WasteReportCard a {
   color: black;
   padding-left: 2%;
 }

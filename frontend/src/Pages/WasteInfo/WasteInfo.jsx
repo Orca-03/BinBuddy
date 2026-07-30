@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import WasteReportCard from "../../Components/WasteReportCard/WasteReportCard";
 import "./WasteInfo.css"
 
-export default function WasteInfo({ scanState, setScanState, photo }) {
+export default function WasteInfo({ scanState, setScanState, photo, rejectionReason }) {
 
   const navigate = useNavigate();
   const [prediction, setPrediction] = useState(null);
@@ -36,7 +36,7 @@ export default function WasteInfo({ scanState, setScanState, photo }) {
     <div className="wasteInfo">
       <h1>Waste Info</h1>
 
-      {(scanState === "preview" || scanState === "evaluated") &&
+
         <div className="photoFrame">
           {(scanState === "preview" &&
             <h3>Use this picture?</h3>
@@ -58,12 +58,11 @@ export default function WasteInfo({ scanState, setScanState, photo }) {
             </>
           )}
         </div>
-      }
-
+      
       {scanState === "rejected" &&
-        <div>
-          <h3>Bad Picture</h3>
-          <p>Please retake the picture and ensure the item is fully visible.</p>
+        <div id="rejectContainer">
+          <h3>Invalid Picture</h3>
+          <p>{rejectionReason}, please retake</p>
         </div>
       }
 

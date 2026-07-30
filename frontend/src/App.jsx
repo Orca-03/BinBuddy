@@ -14,6 +14,7 @@ import WasteInfo from "./Pages/WasteInfo/WasteInfo";
 export default function App() {
   const [scanState, setScanState] = useState("idle");
   const [photo, setPhoto] = useState(null);
+  const [rejectionReason, setRejectionReason] = useState(null)
   const [showIntro, setShowIntro] = useState(false);
 
   useEffect(() => {
@@ -32,13 +33,13 @@ export default function App() {
     <div className="app">
       <Navbar />
       <Routes>
-        <Route path="/" element={<Home setScanState={setScanState} setPhoto={setPhoto} />} />
+        <Route path="/" element={<Home setScanState={setScanState} setPhoto={setPhoto} setRejectionReason={setRejectionReason} />} />
         <Route path="/Learn_More" element={<LearnMore />} />
         <Route path="/App_Info" element={<AppInfo />} />
         <Route path="/Privacy_Policy" element={<PrivacyPolicy />} />
         <Route path="/FAQ" element={<FAQ />} />
         <Route path="/About" element={<About />} />
-        <Route path="/Waste_Info" element={<WasteInfo scanState={scanState} setScanState={setScanState} photo={photo} />} />
+        <Route path="/Waste_Info" element={<WasteInfo scanState={scanState} setScanState={setScanState} photo={photo}  rejectionReason={rejectionReason}/>} />
       </Routes>
     </div>
   );
